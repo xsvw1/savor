@@ -96,6 +96,38 @@
     });
   });
 
+  /* ---------- menu sample tabs ---------- */
+  var menuTabs = Array.prototype.slice.call(document.querySelectorAll('.menu-tab'));
+  var menuSets = Array.prototype.slice.call(document.querySelectorAll('.menu-set'));
+
+  function activateMenu(id) {
+    menuTabs.forEach(function (tab) {
+      var on = tab.getAttribute('data-menu') === String(id);
+      tab.classList.toggle('is-active', on);
+      tab.setAttribute('aria-selected', String(on));
+    });
+    menuSets.forEach(function (set) {
+      var on = set.id === 'menu-' + id;
+      set.classList.toggle('is-active', on);
+      if (on) set.removeAttribute('hidden');
+      else set.setAttribute('hidden', '');
+    });
+  }
+
+  menuTabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      activateMenu(tab.getAttribute('data-menu'));
+    });
+    tab.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault();
+      var i = menuTabs.indexOf(document.activeElement);
+      var next = e.key === 'ArrowRight' ? (i + 1) % menuTabs.length : (i - 1 + menuTabs.length) % menuTabs.length;
+      menuTabs[next].focus();
+      activateMenu(menuTabs[next].getAttribute('data-menu'));
+    });
+  });
+
   /* ---------- before / after divider ---------- */
   var MIN = 30;
   var MAX = 70;
