@@ -211,7 +211,7 @@ em{ font-style:normal; }
 
 .hl{
   position:relative; display:inline-block;
-  background:linear-gradient(180deg, transparent 60%, rgba(201,84,44,.62) 60%);
+  background:linear-gradient(180deg, transparent 64%, rgba(207,90,48,.82) 64%);
 }
 .underline{
   border-bottom:2px solid var(--accent);
@@ -643,7 +643,7 @@ em{ font-style:normal; }
 }
 .kitchen-figure img{
   width:100%; height:clamp(340px, 54vh, 520px); object-fit:cover;
-  filter:saturate(.96) contrast(1.04);
+  filter:saturate(.86) brightness(.95) contrast(1.06);
 }
 .kitchen-figure figcaption{
   padding:18px 22px 22px;
